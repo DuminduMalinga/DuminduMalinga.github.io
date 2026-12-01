@@ -1,0 +1,21 @@
+// Generated from the redesign board.
+export const TECH = ['Flutter','Dart','Android','iOS','Riverpod','Provider','go_router','Supabase','SQLite','Firebase','Material 3','flutter_map','just_audio','PayHere'];
+
+export const RAIL = [{ id: 'top', label: 'Intro' }, { id: 'about', label: 'About' }, { id: 'build', label: 'Build' }, { id: 'work', label: 'Work' }, { id: 'more', label: 'More' }, { id: 'skills', label: 'Skills' }, { id: 'journey', label: 'Journey' }, { id: 'contact', label: 'Contact' }];
+
+export const CAPS = [
+        { title: 'Cross-platform apps', body: 'Flutter apps for Android and iOS from one Dart codebase, with Material 3, light and dark themes and responsive layouts.', apps: ['LiviSpace', 'CeylonGO', 'Yum Lanka'], icon: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2' },
+        { title: 'Offline-first data', body: 'Local storage that keeps working without a connection: SQLite for records, SharedPreferences for settings, cached images.', apps: ['Finora', 'The Donezo', 'QuickQr'], icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
+        { title: 'Backends & auth', body: 'Supabase sign-in, Postgres, storage and row-level security; Firebase Auth and Firestore; REST APIs and PayHere sandbox payments.', apps: ['LiviSpace', 'CeylonGO', 'WealthWise'], icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4zM9 12l2 2 4-4' },
+        { title: 'Device features', body: 'Location, maps, notifications, camera and gallery, audio and video playback, recording and sharing, with the right permissions.', apps: ['SkyCast', 'BeatNest', 'CineWave'], icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' }
+];
+
+export const SKILL_GROUPS: { name: string; cls: string; big?: boolean; blurb: string; icon: string; items: string[] }[] = [
+        { name: 'Mobile', cls: 'sk-feat', big: true, blurb: 'Cross-platform apps from one Dart codebase, built to feel native on both stores.', icon: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2', items: ['Flutter','Dart','Android SDK (Java)','Material 3','Responsive layouts','Light & dark themes','English / Sinhala (gen-l10n)','google_fonts','intl'] },
+        { name: 'State & navigation', cls: 'sk-3', blurb: 'Predictable state and clean routes.', icon: 'M6 3v12M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9', items: ['Riverpod','Provider','go_router'] },
+        { name: 'Data & offline', cls: 'sk-3', blurb: 'Apps that keep working without a signal.', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3', items: ['SQLite (sqflite)','SharedPreferences','path_provider','Room','Cloud Firestore','Image caching'] },
+        { name: 'Device & platform', cls: 'sk-6', blurb: 'Hardware and OS features, with the right permissions.', icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', items: ['Geolocator','flutter_map','Local notifications','Image picker','File picker','just_audio','flutter_sound','video_player','Screen brightness · wakelock','share_plus','Gallery save (gal)','qr_flutter','Permissions'] },
+        { name: 'Backend & cloud', cls: 'sk-4', blurb: 'Auth, data and payments behind the UI.', icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4zM9 12l2 2 4-4', items: ['Supabase · Auth, Postgres, Storage, RLS','Supabase Edge Functions','Firebase Auth','Cloud Firestore','REST APIs','PayHere SDK'] },
+        { name: 'Quality & tools', cls: 'sk-4', blurb: 'Tested, versioned, built in CI.', icon: 'M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9', items: ['Flutter unit & widget tests','pytest','GitHub Actions CI','Git','Android Studio','Xcode','Gradle'] },
+        { name: 'Also', cls: 'sk-4 sk-also', blurb: 'Beyond mobile: web apps like Emberline, computer vision, and AI automation such as Job Radar.', icon: 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8', items: ['React','TypeScript','Vite','Tailwind','three.js','FastAPI','HTML · CSS · JS','YOLOv8','OpenCV','Jupyter'] }
+];

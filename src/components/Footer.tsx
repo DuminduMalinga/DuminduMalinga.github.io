@@ -1,48 +1,19 @@
-import React from 'react';
-import './footer.css';
-import { personal } from '../data/portfolio';
+import { site } from '../data/site';
 
-const Footer: React.FC = () => {
-  const year = new Date().getFullYear();
+export default function Footer() {
   return (
-    <footer>
-      <div className="container">
-        <div className="footer-inner">
-          <div className="footer-logo">
-            <div className="logo-dot" />
-            {personal.logo}
-          </div>
-
-          <div className="footer-center">
-            <p className="footer-copy">© {year} {personal.name}. All rights reserved.</p>
-            <p className="footer-stack">
-              Built with <span>React</span> · <span>TypeScript</span> · <span>Vite</span>
-            </p>
-          </div>
-
-          <div className="footer-socials">
-            <a href={personal.github} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="GitHub">
-              <GithubIcon />
-            </a>
-            <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="LinkedIn">
-              <LinkedInIcon />
-            </a>
-            <a href={`mailto:${personal.email}`} className="social-btn" aria-label="Email">
-              <MailIcon />
-            </a>
-            <a href={personal.cvUrl} className="social-btn" aria-label="Download CV" download="Dumindu_Malinga_CV.pdf" title="Download CV">
-              <DownloadIcon />
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <>
+<footer style={{ borderTop: "1px solid rgba(237,224,206,.08)", padding: "48px 0 40px" }}>
+<div className="wrap foot">
+<div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
+<span className="serif" style={{ fontSize: "40px", fontStyle: "italic", color: "#E2B887", lineHeight: "1" }}>DM</span>
+<div><div className="mono" style={{ fontSize: "12px", letterSpacing: ".18em" }}>DUMINDU MALINGA</div><div className="mono" style={{ fontSize: "11px", color: "#A39A8F", marginTop: "4px" }}>© {new Date().getFullYear()} Dumindu Malinga · Matale, Sri Lanka</div></div>
+</div>
+<div><div className="lbl" style={{ fontSize: "10px", marginBottom: "12px" }}>Navigate</div><div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}><a href="#work" style={{ color: "#B9B0A4", textDecoration: "none" }}>Work</a><a href="#skills" style={{ color: "#B9B0A4", textDecoration: "none" }}>Skills</a><a href="#about" style={{ color: "#B9B0A4", textDecoration: "none" }}>About</a></div></div>
+<div><div className="lbl" style={{ fontSize: "10px", marginBottom: "12px" }}>Resources</div><div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}><a href={site.cvUrl} download="Dumindu_Malinga_CV.pdf" style={{ color: "#B9B0A4", textDecoration: "none" }}>CV (PDF)</a><a href="#journey" style={{ color: "#B9B0A4", textDecoration: "none" }}>Journey</a><a href="#contact" style={{ color: "#B9B0A4", textDecoration: "none" }}>Contact</a></div></div>
+<div><div className="lbl" style={{ fontSize: "10px", marginBottom: "12px" }}>Follow</div><div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}><a href={site.github} target="_blank" rel="noopener noreferrer" style={{ color: "#B9B0A4", textDecoration: "none" }}>GitHub</a><a href={site.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "#B9B0A4", textDecoration: "none" }}>LinkedIn</a></div></div>
+</div>
+</footer>
+    </>
   );
-};
-
-const GithubIcon   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>;
-const LinkedInIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>;
-const MailIcon     = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>;
-const DownloadIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>;
-
-export default Footer;
+}
