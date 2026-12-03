@@ -39,7 +39,7 @@ export default function Showcase() {
 <div style={{ display: "flex", flexDirection: "column", gap: "48px" }}>
 {cards.map((c, cIndex) => (
 <Fragment key={cIndex}>
-<div ref={pinRef} className="sc-pin" style={{ position: "relative", height: "3700px" }}>
+<div ref={pinRef} className="sc-pin" style={{ position: "relative", height: `${PROJECTS.length * 1850}px` }}>
 <div ref={stickRef} className="sc-stick" style={{ position: "sticky", top: "88px" }}>
 <article className="card grid-bg sc-card" aria-label={c.name} style={{ padding: "48px 56px", position: "relative", overflow: "hidden", borderColor: "rgba(201,147,95,.22)" }}>
 <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: `radial-gradient(600px 420px at 75% 50%, ${c.glow}, transparent 70%)` }}></div>

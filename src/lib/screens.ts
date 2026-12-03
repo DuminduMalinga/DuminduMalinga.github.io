@@ -3,7 +3,7 @@
 // @ts-nocheck
 import { PROJECTS } from '../data/showcase';
 
-var LOGOS = { 'CeylonGO': 'train', LiviSpace: 'house', InteriorAI: 'cube', CeylonGO: 'train', Velora: 'bag', Finora: 'chart', SkyCast: 'sun', TaskFlow: 'check', GoalReflect: 'target' };
+var LOGOS = { 'Yum Lanka': 'bowl', 'CeylonGO': 'train', LiviSpace: 'house', InteriorAI: 'cube', CeylonGO: 'train', Velora: 'bag', Finora: 'chart', SkyCast: 'sun', TaskFlow: 'check', GoalReflect: 'target' };
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function drawGlyph(ctx, kind, cx, cy, s, col) {
   ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s * 0.075; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -21,6 +21,9 @@ function drawGlyph(ctx, kind, cx, cy, s, col) {
     ctx.beginPath(); ctx.moveTo(cx - h * .55, cy - h * .1); ctx.lineTo(cx + h * .55, cy - h * .1); ctx.stroke();
     ctx.beginPath(); ctx.arc(cx - h * .28, cy + h * .14, h * .07, 0, Math.PI * 2); ctx.arc(cx + h * .28, cy + h * .14, h * .07, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.moveTo(cx - h * .35, cy + h * .4); ctx.lineTo(cx - h * .6, cy + h * .75); ctx.moveTo(cx + h * .35, cy + h * .4); ctx.lineTo(cx + h * .6, cy + h * .75); ctx.stroke();
+  } else if (kind === 'bowl') {
+    ctx.beginPath(); ctx.moveTo(cx - h * .75, cy - h * .05); ctx.lineTo(cx + h * .75, cy - h * .05); ctx.arc(cx, cy - h * .05, h * .75, 0, Math.PI, false); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - h * .3, cy - h * .35); ctx.quadraticCurveTo(cx - h * .45, cy - h * .6, cx - h * .3, cy - h * .85); ctx.moveTo(cx + h * .3, cy - h * .35); ctx.quadraticCurveTo(cx + h * .15, cy - h * .6, cx + h * .3, cy - h * .85); ctx.stroke();
   } else if (kind === 'bag') {
     rr(ctx, cx - h * .6, cy - h * .35, h * 1.2, h * 1.05, h * .18); ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy - h * .35, h * .3, Math.PI, 0); ctx.stroke();
@@ -278,6 +281,7 @@ function indeterminate(ctx, x, y, w, h, t, col, track) {
 }
 // 1 · App loading: just the mark, breathing, with a loading line.
 function drawLoadingScreen(ctx, W, H, p, t) {
+  if (p.name === 'Yum Lanka') { drawYumSplash(ctx, W, H, t, true); return; }
   screenFrame(ctx, W, H, function () {
     var k = W / 390, cyc = t % 2.8, breathe = 1 + Math.sin(t * 2.2) * .03;
     if (p.name === 'CeylonGO') {
@@ -307,11 +311,13 @@ function drawLoadingScreen(ctx, W, H, p, t) {
 function easeIn01(x) { x = clamp01(x); return x * x * x; }
 // 2 · Splash: the app's real splash, settled, loading line still running.
 function drawSplashScreen(ctx, W, H, p, t) {
+  if (p.name === 'Yum Lanka') { drawYumShot(ctx, W, H, IMG.ySplash); return; }
   if (p.name === 'CeylonGO') drawCeylon(ctx, W, H, t, 1.9);
   else drawLivi(ctx, W, H, t, 2.0, (t % 1.6) / 1.6);
 }
 // 3 · Welcome
 function drawWelcomeScreen(ctx, W, H, p) {
+  if (p.name === 'Yum Lanka') { drawYumShot(ctx, W, H, IMG.yHome); return; }
   screenFrame(ctx, W, H, function () {
     if (p.name !== 'CeylonGO') { ctx.fillStyle = '#0E0D0C'; ctx.fillRect(0, 0, W, H); if (IMG.welcome && IMG.welcome.naturalWidth) coverImg(ctx, IMG.welcome, W, H, 0); return; }
     // CeylonGO WelcomeScreen (welcome_screen.dart): Nine Arch Bridge backdrop, brand row, hero copy, Get started.
@@ -354,11 +360,38 @@ function drawWelcomeScreen(ctx, W, H, p) {
 }
 // 4 · Home
 function drawHomeScreen(ctx, W, H, p) {
+  if (p.name === 'Yum Lanka') { drawYumShot(ctx, W, H, IMG.yMenu); return; }
   screenFrame(ctx, W, H, function () {
     var img = p.name === 'CeylonGO' ? IMG.cgHome : IMG.lvHome;
     ctx.fillStyle = p.name === 'CeylonGO' ? '#F3F6F1' : '#0E0D0C'; ctx.fillRect(0, 0, W, H);
     if (img && img.naturalWidth) coverImg(ctx, img, W, H, 0, true);
   });
+}
+
+// Yum Lanka (Yum_Lanka repo): splash recreated from lib/features/splash/splash_screen.dart (orange, dark logo tile, wordmark, loading bar);
+// the app screens are real emulator screenshots from the repo's docs/screenshots.webp.
+function drawYumSplash(ctx, W, H, t, loading) {
+  screenFrame(ctx, W, H, function () {
+    var k = W / 390, u = loading ? (t % 2.4) / 2.4 : 1;
+    ctx.fillStyle = '#FF7A1A'; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(W / 2, H * .46, 0, W / 2, H * .46, W * .9); g.addColorStop(0, '#FF9A45'); g.addColorStop(1, 'rgba(255,122,26,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var sc = loading ? easeBack(u * 2.2) : 1, a = loading ? clamp01(u * 4) : 1, s = 112 * k * 1.15 * sc, cy = H * .46 - 16 * k;
+    ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(90,30,0,.35)'; ctx.shadowBlur = 48 * k; ctx.shadowOffsetY = 24 * k;
+    ctx.fillStyle = '#140A04'; rr(ctx, W / 2 - s / 2, cy - s / 2, s, s, s * .3); ctx.fill(); ctx.restore();
+    drawGlyph(ctx, 'bowl', W / 2, cy + 2 * k, s * .6, '#FF7A1A');
+    var ta = loading ? clamp01((u - .15) * 3) : 1;
+    ctx.save(); ctx.globalAlpha = ta; ctx.textAlign = 'center'; ctx.font = '800 ' + (46 * k) + 'px "Plus Jakarta Sans", Inter, sans-serif';
+    var w1 = ctx.measureText('Yum').width, w2 = ctx.measureText('Lanka').width, x0 = W / 2 - (w1 + w2) / 2, ty = cy + s / 2 + 62 * k;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#140A04'; ctx.fillText('Yum', x0, ty); ctx.fillStyle = '#FFF4EA'; ctx.fillText('Lanka', x0 + w1, ty);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#2A1408'; ctx.font = '500 ' + (15 * k) + 'px Inter, sans-serif'; ctx.fillText('Sri Lankan flavours, delivered hot.', W / 2, ty + 34 * k); ctx.restore();
+    var bw = 160 * k, bx = W / 2 - bw / 2, by = H - 120 * k;
+    ctx.fillStyle = 'rgba(20,10,4,.18)'; rr(ctx, bx, by, bw, 4 * k, 2 * k); ctx.fill();
+    var f = loading ? easeInOutQ(u) : 1; ctx.fillStyle = '#140A04'; rr(ctx, bx, by, Math.max(4 * k, bw * f), 4 * k, 2 * k); ctx.fill();
+  });
+}
+function easeInOutQ(x) { x = clamp01(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+function drawYumShot(ctx, W, H, img) {
+  screenFrame(ctx, W, H, function () { ctx.fillStyle = '#0E0B0A'; ctx.fillRect(0, 0, W, H); if (img && img.naturalWidth) coverImg(ctx, img, W, H, 0, true); });
 }
 var SCREEN_FNS = [drawLoadingScreen, drawSplashScreen, drawWelcomeScreen, drawHomeScreen];
 // Icons: Lucide (ISC) for concepts, Simple Icons (CC0) for brands.
@@ -427,14 +460,15 @@ function drawScreen(ctx, W, H, p, lp, t) {
     if (p.name === 'LiviSpace' && IMG.logo && IMG.logo.naturalWidth) {
       drawLivi(ctx, W, H, t, lp < S1 ? (lp - L1) / (S1 - L1) * 2.55 : 2.55 + (lp - S1) / (1 - S1) * 2.9); return;
     }
-    if (lp < S1) { drawSplash(ctx, W, H, p, t, clamp01((lp - L1) / (S1 - L1 - .08)), 0); return; }
+    if (p.name === 'Yum Lanka') { if (lp < S1) { drawYumSplash(ctx, W, H, t, true); return; } }
+    else if (lp < S1) { drawSplash(ctx, W, H, p, t, clamp01((lp - L1) / (S1 - L1 - .08)), 0); return; }
   }
   ctx.clearRect(0, 0, W, H); ctx.save(); rr(ctx, 0, 0, W, H, 62); ctx.clip();
   if (lp < L1) {
     var ic = drawHome(ctx, W, H, p, lp), k = easeOut((lp - L0) / (L1 - L0));
     if (lp > L0) {
       var x = ic.x * (1 - k), y = ic.y * (1 - k), w = ic.s + (W - ic.s) * k, h = ic.s + (H - ic.s) * k, rad = ic.s * .24 * (1 - k) + 62 * k;
-      ctx.save(); ctx.fillStyle = p.name === 'LiviSpace' ? '#0E0D0C' : p.name === 'CeylonGO' ? '#1E2020' : '#0F0D0B'; rr(ctx, x, y, w, h, rad); ctx.fill(); ctx.clip();
+      ctx.save(); ctx.fillStyle = p.name === 'LiviSpace' ? '#0E0D0C' : p.name === 'CeylonGO' ? '#1E2020' : p.name === 'Yum Lanka' ? '#FF7A1A' : '#0F0D0B'; rr(ctx, x, y, w, h, rad); ctx.fill(); ctx.clip();
       var is = ic.s * (1 + k * .9); iconTile(ctx, p, x + w / 2 - is / 2, y + h / 2 - is / 2 - k * H * .08, is); ctx.restore();
     }
   } else {

@@ -7,6 +7,7 @@ import { IMG, PIN_TOP, SCREEN_FNS, rr, clamp01, easeInOut } from './screens';
 const SCREEN_IMAGES = {
   logo: '/design/livispace-logo.png', welcome: '/design/livispace-welcome.png',
   cgHome: '/design/ceylongo-home.png', cgArch: '/design/ceylongo-arch.jpg', lvHome: '/design/livispace-home.png',
+  ySplash: '/design/yumlanka-splash.jpg', yHome: '/design/yumlanka-home.jpg', yMenu: '/design/yumlanka-menu.jpg',
 };
 
 function makePhone(T, cv) {

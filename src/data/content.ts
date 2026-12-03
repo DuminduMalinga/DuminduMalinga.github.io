@@ -6,7 +6,7 @@ export const RAIL = [{ id: 'top', label: 'Intro' }, { id: 'about', label: 'About
 export const CAPS = [
         { title: 'Cross-platform apps', body: 'Flutter apps for Android and iOS from one Dart codebase, with Material 3, light and dark themes and responsive layouts.', apps: ['LiviSpace', 'CeylonGO', 'Yum Lanka'], icon: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2' },
         { title: 'Offline-first data', body: 'Local storage that keeps working without a connection: SQLite for records, SharedPreferences for settings, cached images.', apps: ['Finora', 'The Donezo', 'QuickQr'], icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
-        { title: 'Backends & auth', body: 'Supabase sign-in, Postgres, storage and row-level security; Firebase Auth and Firestore; REST APIs and PayHere sandbox payments.', apps: ['LiviSpace', 'CeylonGO', 'WealthWise'], icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4zM9 12l2 2 4-4' },
+        { title: 'Backends & auth', body: 'Supabase sign-in, Postgres, storage and row-level security; Firebase Auth and Firestore; REST APIs and PayHere sandbox payments.', apps: ['LiviSpace', 'CeylonGO', 'Yum Lanka', 'WealthWise'], icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4zM9 12l2 2 4-4' },
         { title: 'Device features', body: 'Location, maps, notifications, camera and gallery, audio and video playback, recording and sharing, with the right permissions.', apps: ['SkyCast', 'BeatNest', 'CineWave'], icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' }
 ];
 
