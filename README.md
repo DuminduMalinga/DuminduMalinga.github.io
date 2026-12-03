@@ -59,4 +59,4 @@ The app uses a few public assets, including the favicon, SVG icons, and hero ima
 
 ## Notes
 
-The site is intended for GitHub Pages deployment, so the root files and public assets are structured for static hosting.
+The site is intended for GitHub Pages deployment, so the root files and public assets are structured for static  hosting.
